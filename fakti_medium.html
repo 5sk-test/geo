@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>География — Тест: «Угадай страну по 3-м фактам»</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #f0fdfa;
+    color: #0f172a;
+    line-height: 1.55;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.22);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ccfbf1;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #0284c7;
+  }
+  .login-card input:disabled {
+    background-color: #f8fafc;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #bae6fd;
+    margin-bottom: 18px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+    white-space: pre-line;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #ecfeff;
+    border-color: #38bdf8;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .option-btn.correct {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #ecfeff;
+    border-left: 4px solid #0284c7;
+    font-size: 15px;
+    color: #0c4a6e;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.14);
+    border: 2px solid #5eead4;
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #047857;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #10b981);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f0fdfa;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #059669; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #047857;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">География</div>
+    <h1>Тест: «Угадай страну по 3-м фактам»</h1>
+  </div>
+
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 0 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "geo_guess_country_medium_v4";
+
+  var questions = [
+    {
+        "q": "1. Угадай страну:\n• Около четверти её территории расположено ниже уровня моря и защищено системой дамб и каналов.\n• Является одним из крупнейших в мире экспортёров цветов (особенно тюльпанов) и сыра.\n• Исторически эту страну также часто называют Голландией.",
+        "options": [
+            "А) Дания",
+            "Б) Бельгия",
+            "В) Нидерланды",
+            "Г) Швеция"
+        ],
+        "correct": 2,
+        "explanation": "Это Нидерланды — значительная часть земель страны отвоёвана у Северного моря, а символами страны считаются тюльпаны, ветряные мельницы и сыр."
+    },
+    {
+        "q": "2. Угадай страну:\n• Находится в Южной Азии у подножия Гималаев и не имеет выхода к морю.\n• На её границе с Китаем расположена высочайшая вершина Земли — гора Эверест (Джомолунгма).\n• Единственное государство в мире, флаг которого имеет не прямоугольную форму, а состоит из двух треугольников.",
+        "options": [
+            "А) Бутан",
+            "Б) Непал",
+            "В) Монголия",
+            "Г) Таджикистан"
+        ],
+        "correct": 1,
+        "explanation": "Это Непал — высокогорная страна в Гималаях, где находится восемь из четырнадцати восьмитысячников мира, включая Эверест."
+    },
+    {
+        "q": "3. Угадай страну:\n• Островное государство в Северной Атлантике, где почти нет лесов, зато много гейзеров, горячих источников и вулканов.\n• Из-за активного использования тепла земных недр здесь не нужны обычные котельные для отопления домов.\n• Почти вся территория страны покрыта лавовыми полями и ледниками, включая крупнейший в Европе ледник Ватнайёкюдль.",
+        "options": [
+            "А) Ирландия",
+            "Б) Исландия",
+            "В) Норвегия",
+            "Г) Финляндия"
+        ],
+        "correct": 1,
+        "explanation": "Это Исландия — «страна льда и огня», расположенная на стыке литосферных плит в Северной Атлантике."
+    },
+    {
+        "q": "4. Угадай страну:\n• Расположена в Центральной Америке на узком перешейке, соединяющем два материка.\n• Через её территорию прорыт знаменитый судоходный канал, связывающий Тихий и Атлантический океаны.\n• Важную роль в экономике страны играет обслуживание морских перевозок через этот канал.",
+        "options": [
+            "А) Коста-Рика",
+            "Б) Никарагуа",
+            "В) Панама",
+            "Г) Гватемала"
+        ],
+        "correct": 2,
+        "explanation": "Это Панама — государство на Панамском перешейке, по территории которого проходит Панамский канал."
+    },
+    {
+        "q": "5. Угадай страну:\n• Занимает девятое место в мире по площади и является крупнейшим государством планеты, не имеющим выхода к Мировому океану.\n• Омывается водами самого большого замкнутого водоёма Земли — Каспийского моря.\n• На территории этой страны находится первый и крупнейший в мире космодром Байконур.",
+        "options": [
+            "А) Узбекистан",
+            "Б) Монголия",
+            "В) Казахстан",
+            "Г) Азербайджан"
+        ],
+        "correct": 2,
+        "explanation": "Это Казахстан — крупнейшая внутриконтинентальная страна мира, расположенная в центре Евразии."
+    },
+    {
+        "q": "6. Угадай страну:\n• Государство-архипелаг в Юго-Восточной Азии, расположенное более чем на 17 тысячах островов, включая Яву, Суматру и часть Калимантана.\n• Находится в зоне Тихоокеанского огненного кольца и лидирует в мире по числу действующих вулканов.\n• Является самой населённой островной страной планеты.",
+        "options": [
+            "А) Филиппины",
+            "Б) Малайзия",
+            "В) Индонезия",
+            "Г) Таиланд"
+        ],
+        "correct": 2,
+        "explanation": "Это Индонезия — крупнейшее островное государство мира, расположенное между Индийским и Тихим океанами."
+    },
+    {
+        "q": "7. Угадай страну:\n• Находится на юге Африки и омывается сразу двумя океанами — Атлантическим и Индийским (у мыса Игольный).\n• Является мировым лидером по добыче платины, хрома и одним из крупнейших добытчиков золота и алмазов.\n• На территории этой страны расположен знаменитый национальный парк Крюгера и Драконовы горы.",
+        "options": [
+            "А) Намибия",
+            "Б) ЮАР",
+            "В) Кения",
+            "Г) Танзания"
+        ],
+        "correct": 1,
+        "explanation": "Это Южно-Африканская Республика (ЮАР) — самая экономически развитая страна Африки, омываемая двумя океанами."
+    },
+    {
+        "q": "8. Угадай страну:\n• Расположена в Центральной Европе и не имеет выхода к морю, большую часть её территории занимают Альпы.\n• Славится на весь мир производством точных часов, сыра, шоколада и развитой банковской системой.\n• Известна своим многовековым военным нейтралитетом и четырьмя государственными языками.",
+        "options": [
+            "А) Австрия",
+            "Б) Швейцария",
+            "В) Чехия",
+            "Г) Словакия"
+        ],
+        "correct": 1,
+        "explanation": "Это Швейцария — альпийская страна, где официальными языками являются немецкий, французский, итальянский и ретороманский."
+    },
+    {
+        "q": "9. Угадай страну:\n• Расположена в Северной Америке к югу от США и омывается Тихим океаном и Мексиканским заливом.\n• Является родиной шоколада, кукурузы и томатов, а также древних цивилизаций майя и ацтеков.\n• Самая крупная испаноязычная страна мира по численности населения.",
+        "options": [
+            "А) Куба",
+            "Б) Колумбия",
+            "В) Мексика",
+            "Г) Аргентина"
+        ],
+        "correct": 2,
+        "explanation": "Это Мексика — государство в южной части Северной Америки, омываемое Тихим океаном и Мексиканским заливом."
+    },
+    {
+        "q": "10. Угадай страну:\n• Расположена в Северной Европе и известна как «страна тысячи озёр» (на самом деле их там около 188 тысяч).\n• Более 70% её территории покрыто хвойными лесами (тайгой), поэтому деревообработка и производство бумаги — важные отрасли хозяйства.\n• Северная часть страны находится за Полярным кругом в исторической области Лапландия.",
+        "options": [
+            "А) Швеция",
+            "Б) Финляндия",
+            "В) Эстония",
+            "Г) Латвия"
+        ],
+        "correct": 1,
+        "explanation": "Это Финляндия — страна с самым большим количеством озёр и самой высокой долей лесов в Европе."
+    }
+];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    resultBanner.textContent = "0 из " + questions.length + " (0%)";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
+
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
+
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
+
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
+
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
+          });
+        })(i, j);
+
+        optsWrap.appendChild(btn);
+      }
+
+      card.appendChild(optsWrap);
+
+      var expDiv = document.createElement("div");
+      expDiv.className = "explanation" + (hasAnswer ? " visible" : "");
+      expDiv.textContent = item.explanation;
+      card.appendChild(expDiv);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function calculateStats() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers.hasOwnProperty(i) && state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    var total = questions.length;
+    var percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    var grade = 2;
+    if (percent >= 85) {
+      grade = 5;
+    } else if (percent >= 70) {
+      grade = 4;
+    } else if (percent >= 50) {
+      grade = 3;
+    }
+    return {
+      score: score,
+      total: total,
+      percent: percent,
+      grade: grade
+    };
+  }
+
+  function showResults() {
+    var stats = calculateStats();
+    resultBanner.textContent = stats.score + " из " + stats.total + " (" + stats.percent + "%)";
+    progressBar.style.width = stats.percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Предмет:</strong> География</div>" +
+      "<div><strong>Тема:</strong> Угадай страну по 3-м фактам</div>" +
+      "<div><strong>Результат:</strong> " + stats.score + " из " + stats.total + " (" + stats.percent + "%)</div>" +
+      "<div><strong>Рекомендуемая отметка:</strong> <span class=\"grade-badge grade-" + stats.grade + "\">" + stats.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + escapeHtml(state.finishedAt) + "</div>";
+
+    resultCard.classList.add("visible");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+    state.answers[qIndex] = optIndex;
+
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      var now = new Date();
+      state.finishedAt = now.toLocaleDateString("ru-RU") + " " + now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    saveState();
+    renderQuestions();
+
+    if (state.finished) {
+      showResults();
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  startBtn.addEventListener("click", function() {
+    var nameVal = studentInput.value.trim();
+    if (!nameVal) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#cbd5e1";
+    state.started = true;
+    state.studentName = nameVal;
+    saveState();
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var stats = calculateStats();
+    var report =
+      "Тест по географии: «Угадай страну по 3-м фактам»\n" +
+      "Ученик: " + state.studentName + "\n" +
+      "Результат: " + stats.score + " из " + stats.total + " (" + stats.percent + "%)\n" +
+      "Отметка: " + stats.grade + "\n" +
+      "Завершено: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
+      });
+    } else {
+      var tempArea = document.createElement("textarea");
+      tempArea.value = report;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
+
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
+</body>
+</html>

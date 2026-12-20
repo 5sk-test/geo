@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>География — Тест: «Географические рекорды мира»</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #f0fdfa;
+    color: #0f172a;
+    line-height: 1.55;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.22);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ccfbf1;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #0284c7;
+  }
+  .login-card input:disabled {
+    background-color: #f8fafc;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #bae6fd;
+    margin-bottom: 18px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+    white-space: pre-line;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #ecfeff;
+    border-color: #38bdf8;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .option-btn.correct {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #ecfeff;
+    border-left: 4px solid #0284c7;
+    font-size: 15px;
+    color: #0c4a6e;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.14);
+    border: 2px solid #5eead4;
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #047857;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #10b981);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f0fdfa;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #059669; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #047857;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">География</div>
+    <h1>Тест: «Географические рекорды мира»</h1>
+  </div>
+
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 0 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "geo_records_world_medium_v3";
+
+  var questions = [
+    {
+        "q": "1. Какая страна имеет самую протяжённую сухопутную границу (более 22 000 км) и граничит сразу с 14 государствами?",
+        "options": [
+            "А) Россия",
+            "Б) Китай",
+            "В) Бразилия",
+            "Г) Казахстан"
+        ],
+        "correct": 1,
+        "explanation": "Китай занимает первое место в мире по длине сухопутных границ (более 22 400 км). У России сухопутных соседей больше (16 с учётом частично признанных государств), но общая длина сухопутной границы немного меньше — около 22 100 км."
+    },
+    {
+        "q": "2. Какая страна занимает первое место в мире по общей длине береговой линии — она омывается сразу тремя океанами и насчитывает десятки тысяч островов на севере?",
+        "options": [
+            "А) Индонезия",
+            "Б) Россия",
+            "В) Канада",
+            "Г) Норвегия"
+        ],
+        "correct": 2,
+        "explanation": "Канада обладает самой длинной береговой линией на планете (более 202 000 км) благодаря огромному Канадскому Арктическому архипелагу и выходу к Тихому, Атлантическому и Северному Ледовитому океанам."
+    },
+    {
+        "q": "3. Какая страна является самым большим по площади государством мира, не имеющим выхода к Мировому океану?",
+        "options": [
+            "А) Монголия",
+            "Б) Казахстан",
+            "В) Боливия",
+            "Г) Чад"
+        ],
+        "correct": 1,
+        "explanation": "Казахстан (площадь более 2,7 млн км²) — крупнейшая внутриконтинентальная страна мира; Каспийское море является замкнутым озером и не соединяется с Мировым океаном."
+    },
+    {
+        "q": "4. Какой пролив является самым длинным в мире (около 1760 км) и отделяет самый большой остров Африки от материка?",
+        "options": [
+            "А) Мозамбикский пролив",
+            "Б) Берингов пролив",
+            "В) Магелланов пролив",
+            "Г) Малаккский пролив"
+        ],
+        "correct": 0,
+        "explanation": "Мозамбикский пролив в Индийском океане между островом Мадагаскар и восточным побережьем Африки — самый длинный пролив на Земле."
+    },
+    {
+        "q": "5. Какое море является самым большим и самым глубоким из всех морей, не имеющих ни одного берега суши (его границы образованы только океаническими течениями)?",
+        "options": [
+            "А) Филиппинское море",
+            "Б) Саргассово море",
+            "В) Коралловое море",
+            "Г) Берингово море"
+        ],
+        "correct": 1,
+        "explanation": "Саргассово море в Атлантическом океане — единственное в мире море без берегов, ограниченное течениями (Гольфстрим, Северо-Атлантическое, Канарское и Северное Пассатное)."
+    },
+    {
+        "q": "6. Какая страна занимает первое место в мире по количеству островов (более 260 000 островов в Балтийском море и вдоль побережья)?",
+        "options": [
+            "А) Индонезия",
+            "Б) Филиппины",
+            "В) Швеция",
+            "Г) Япония"
+        ],
+        "correct": 2,
+        "explanation": "Швеция насчитывает около 267 570 островов (включая мелкие шхеры в Балтийском море), опережая по их числу Норвегию, Финляндию и Индонезию."
+    },
+    {
+        "q": "7. Какая страна является единственным государством в мире, полностью расположенным внутри другой страны (государством-анклавом) на юге Африки?",
+        "options": [
+            "А) Эсватини",
+            "Б) Лесото",
+            "В) Ботсвана",
+            "Г) Малави"
+        ],
+        "correct": 1,
+        "explanation": "Лесото со всех сторон окружено территорией ЮАР. В мире всего три полностью анклавных государства: Ватикан и Сан-Марино (внутри Италии) и Лесото (внутри ЮАР)."
+    },
+    {
+        "q": "8. Какой материк пересекают сразу все меридианы Земли и омывают воды сразу трёх океанов — Тихого, Атлантического и Индийского?",
+        "options": [
+            "А) Евразия",
+            "Б) Африка",
+            "В) Антарктида",
+            "Г) Австралия"
+        ],
+        "correct": 2,
+        "explanation": "Антарктида расположена вокруг Южного полюса, поэтому в ней сходятся все меридианы Земли, а омывается она Тихим, Атлантическим и Индийским океанами (которые у её берегов также выделяют как Южный океан)."
+    },
+    {
+        "q": "9. Какая столица суверенного государства является самой северной в мире?",
+        "options": [
+            "А) Осло (Норвегия)",
+            "Б) Хельсинки (Финляндия)",
+            "В) Рейкьявик (Исландия)",
+            "Г) Стокгольм (Швеция)"
+        ],
+        "correct": 2,
+        "explanation": "Рейкьявик (столица Исландии) расположен на 64°08′ северной широты, недалеко от Северного полярного круга, и является самой северной столицей независимого государства."
+    },
+    {
+        "q": "10. На государственном флаге какой страны изображена её собственная географическая карта (контур острова) над двумя скрещёнными оливковыми ветвями?",
+        "options": [
+            "А) Мальта",
+            "Б) Кипр",
+            "В) Куба",
+            "Г) Шри-Ланка"
+        ],
+        "correct": 1,
+        "explanation": "Кипр — островное государство в восточной части Средиземного моря, на белом полотнище флага которого изображён силуэт самого острова."
+    }
+];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    resultBanner.textContent = "0 из " + questions.length + " (0%)";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
+
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
+
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
+
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
+
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
+          });
+        })(i, j);
+
+        optsWrap.appendChild(btn);
+      }
+
+      card.appendChild(optsWrap);
+
+      var expDiv = document.createElement("div");
+      expDiv.className = "explanation" + (hasAnswer ? " visible" : "");
+      expDiv.textContent = item.explanation;
+      card.appendChild(expDiv);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function calculateStats() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers.hasOwnProperty(i) && state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    var total = questions.length;
+    var percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    var grade = 2;
+    if (percent >= 85) {
+      grade = 5;
+    } else if (percent >= 70) {
+      grade = 4;
+    } else if (percent >= 50) {
+      grade = 3;
+    }
+    return {
+      score: score,
+      total: total,
+      percent: percent,
+      grade: grade
+    };
+  }
+
+  function showResults() {
+    var stats = calculateStats();
+    resultBanner.textContent = stats.score + " из " + stats.total + " (" + stats.percent + "%)";
+    progressBar.style.width = stats.percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Предмет:</strong> География</div>" +
+      "<div><strong>Тема:</strong> Географические рекорды мира</div>" +
+      "<div><strong>Результат:</strong> " + stats.score + " из " + stats.total + " (" + stats.percent + "%)</div>" +
+      "<div><strong>Рекомендуемая отметка:</strong> <span class=\"grade-badge grade-" + stats.grade + "\">" + stats.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + escapeHtml(state.finishedAt) + "</div>";
+
+    resultCard.classList.add("visible");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+    state.answers[qIndex] = optIndex;
+
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      var now = new Date();
+      state.finishedAt = now.toLocaleDateString("ru-RU") + " " + now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    saveState();
+    renderQuestions();
+
+    if (state.finished) {
+      showResults();
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  startBtn.addEventListener("click", function() {
+    var nameVal = studentInput.value.trim();
+    if (!nameVal) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#cbd5e1";
+    state.started = true;
+    state.studentName = nameVal;
+    saveState();
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var stats = calculateStats();
+    var report =
+      "Тест по географии: «Географические рекорды мира»\n" +
+      "Ученик: " + state.studentName + "\n" +
+      "Результат: " + stats.score + " из " + stats.total + " (" + stats.percent + "%)\n" +
+      "Отметка: " + stats.grade + "\n" +
+      "Завершено: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
+      });
+    } else {
+      var tempArea = document.createElement("textarea");
+      tempArea.value = report;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
+
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
+</body>
+</html>
