@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>География — Сборник интерактивных тестов</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #f0fdfa;
+    color: #0f172a;
+    line-height: 1.55;
+    padding: 24px 16px 60px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    padding: 36px 28px;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(2, 132, 199, 0.22);
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .header-card p {
+    font-size: 16px;
+    opacity: 0.92;
+  }
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .filter-btn {
+    background: #ffffff;
+    border: 2px solid #bae6fd;
+    color: #0369a1;
+    padding: 9px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover {
+    background: #ecfeff;
+    border-color: #38bdf8;
+  }
+  .filter-btn.active {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 440px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .test-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    border: 1px solid #bae6fd;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .test-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.14);
+    border-color: #38bdf8;
+  }
+  .test-card.hidden {
+    display: none;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d1fae5, #e0f2fe);
+    color: #047857;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .level-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .level-light {
+    background-color: #dcfce7;
+    color: #15803d;
+  }
+  .level-medium {
+    background-color: #e0f2fe;
+    color: #0369a1;
+  }
+  .test-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+  .test-card p {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 18px;
+  }
+  .status-line {
+    font-size: 13px;
+    font-weight: 600;
+    color: #059669;
+    margin-bottom: 12px;
+    min-height: 20px;
+  }
+  .btn-open {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-open:hover {
+    opacity: 0.92;
+  }
+  .btn-open:active {
+    transform: scale(0.98);
+  }
+  .footer-note {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 14px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">География • Интерактивные тесты</div>
+    <h1>Меню тестов по географии</h1>
+    <p>Выбери тему и уровень сложности, чтобы проверить свои знания</p>
+  </div>
+
+  <div class="filter-bar">
+    <button type="button" class="filter-btn active" data-filter="all">Все тесты (8)</button>
+    <button type="button" class="filter-btn" data-filter="light">Лёгкий уровень (4)</button>
+    <button type="button" class="filter-btn" data-filter="medium">Средний уровень (4)</button>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <div class="test-card" data-level="light" data-keys="geo_guess_country_test_v1">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🌍</div>
+          <span class="level-badge level-light">Лёгкий уровень</span>
+        </div>
+        <h2>Угадай страну по 3-м фактам</h2>
+        <p>Три подсказки о природе, расположении и известных особенностях страны.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="fakti_light.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="medium" data-keys="geo_guess_country_test_v3,geo_guess_country_test_v4">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🧭</div>
+          <span class="level-badge level-medium">Средний уровень</span>
+        </div>
+        <h2>Угадай страну по 3-м фактам</h2>
+        <p>Более сложные подсказки без упоминания столиц: рельеф, природа и необычные факты.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="fakti_medium.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="light" data-keys="geo_flags_capitals_v1">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🚩</div>
+          <span class="level-badge level-light">Лёгкий уровень</span>
+        </div>
+        <h2>Флаги и столицы стран мира</h2>
+        <p>Символика государственных флагов и столицы с понятными географическими подсказками.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="flagi_stolitsy_light.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="medium" data-keys="geo_flags_capitals_hard_v2">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🏛️</div>
+          <span class="level-badge level-medium">Средний уровень</span>
+        </div>
+        <h2>Флаги и столицы стран мира</h2>
+        <p>Вопросы без подсказок: точные цвета полос, символы на флагах и неочевидные столицы.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="flagi_stolitsy_medium.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="light" data-keys="geo_records_world_v2">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🏆</div>
+          <span class="level-badge level-light">Лёгкий уровень</span>
+        </div>
+        <h2>Географические рекорды мира</h2>
+        <p>Самые большие и маленькие страны, океаны, материки, острова, проливы и глубочайшее озеро.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="rekordy_light.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="medium" data-keys="geo_records_world_medium_v3">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🌐</div>
+          <span class="level-badge level-medium">Средний уровень</span>
+        </div>
+        <h2>Географические рекорды мира</h2>
+        <p>Рекордсмены по длине границ, береговой линии, количеству островов, морю без берегов и анклавам.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="rekordy_medium.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="light" data-keys="geo_silhouettes_facts_v1">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🗺️</div>
+          <span class="level-badge level-light">Лёгкий уровень</span>
+        </div>
+        <h2>Угадай страну по очертанию</h2>
+        <p>Тест с картинками контуров стран на карте и общеизвестными фактами в вариантах ответа.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="siluety_light.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+    <div class="test-card" data-level="medium" data-keys="geo_silhouettes_realistic_v2">
+      <div>
+        <div class="card-top">
+          <div class="card-icon">🗾</div>
+          <span class="level-badge level-medium">Средний уровень</span>
+        </div>
+        <h2>Угадай страну по очертанию</h2>
+        <p>Детализированные географические силуэты стран с заливами, полуостровами и архипелагами.</p>
+      </div>
+      <div>
+        <div class="status-line"></div>
+        <a href="siluety_medium.html" class="btn-open">Открыть тест</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    После прохождения теста нажми «Назад» в браузере, чтобы вернуться в меню и выбрать следующую тему.
+  </div>
+</div>
+
+<script>
+(function() {
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var cards = document.querySelectorAll(".test-card");
+
+  for (var i = 0; i < filterBtns.length; i++) {
+    filterBtns[i].addEventListener("click", function() {
+      for (var j = 0; j < filterBtns.length; j++) {
+        filterBtns[j].classList.remove("active");
+      }
+      this.classList.add("active");
+      var filter = this.getAttribute("data-filter");
+
+      for (var k = 0; k < cards.length; k++) {
+        var cardLevel = cards[k].getAttribute("data-level");
+        if (filter === "all" || cardLevel === filter) {
+          cards[k].classList.remove("hidden");
+        } else {
+          cards[k].classList.add("hidden");
+        }
+      }
+    });
+  }
+
+  for (var c = 0; c < cards.length; c++) {
+    var keysAttr = cards[c].getAttribute("data-keys");
+    if (!keysAttr) continue;
+    var keys = keysAttr.split(",");
+    var statusEl = cards[c].querySelector(".status-line");
+
+    for (var m = 0; m < keys.length; m++) {
+      try {
+        var raw = localStorage.getItem(keys[m].trim());
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.finished) {
+            var answeredCount = parsed.answers ? Object.keys(parsed.answers).length : 0;
+            statusEl.textContent = "✓ Тест пройден (" + (parsed.studentName || "ученик") + ")";
+            break;
+          } else if (parsed && parsed.started) {
+            var inProgressCount = parsed.answers ? Object.keys(parsed.answers).length : 0;
+            statusEl.textContent = "⏳ В процессе: отвечено " + inProgressCount + " из 10";
+          }
+        }
+      } catch (e) {}
+    }
+  }
+})();
+</script>
+</body>
+</html>
