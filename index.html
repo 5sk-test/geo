@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>География — Сборник интерактивных тестов</title>
+<title>Интерактивные тесты по географии</title>
 <style>
   * {
     box-sizing: border-box;
@@ -30,20 +30,10 @@
     margin-bottom: 28px;
     text-align: center;
   }
-  .subject-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.22);
-    padding: 5px 18px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    letter-spacing: 0.5px;
-  }
   .header-card h1 {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .header-card p {
     font-size: 16px;
@@ -187,8 +177,7 @@
 
 <div class="container">
   <div class="header-card">
-    <div class="subject-badge">География • Интерактивные тесты</div>
-    <h1>Меню тестов по географии</h1>
+    <h1>Интерактивные тесты по географии</h1>
     <p>Выбери тему и уровень сложности, чтобы проверить свои знания</p>
   </div>
 
@@ -363,7 +352,6 @@
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && parsed.finished) {
-            var answeredCount = parsed.answers ? Object.keys(parsed.answers).length : 0;
             statusEl.textContent = "✓ Тест пройден (" + (parsed.studentName || "ученик") + ")";
             break;
           } else if (parsed && parsed.started) {
